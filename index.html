@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifespace Logic: Teacher's Guide - Bands A-D</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #0f0f0f;
+      color: #e8e8e8;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    .main-header {
+      background: linear-gradient(135deg, #1a1a3e 0%, #2d1b4e 50%, #1b4e3a 100%);
+      padding: 2.5rem 2rem;
+      border-bottom: 4px solid #6b4ba5;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .main-title {
+      font-size: 2.5rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .main-subtitle {
+      font-size: 1.3rem;
+      color: #b8a4d4;
+      font-style: italic;
+    }
+
+    /* NAVIGATION */
+    .main-nav {
+      background: #1a1a1a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .band-toggle {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      background: #0f0f0f;
+      padding: 0.5rem;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: transparent;
+      border: 2px solid #333;
+      color: #888;
+      cursor: pointer;
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+      font-weight: 600;
+      border-right: none;
+    }
+
+    .toggle-btn:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+
+    .toggle-btn:last-child {
+      border-radius: 0 8px 8px 0;
+      border-right: 2px solid #333;
+    }
+
+    .toggle-btn:hover {
+      color: #ccc;
+    }
+
+    .toggle-btn.active {
+      background: #6b4ba5;
+      color: white;
+      border-color: #6b4ba5;
+    }
+
+    #toggle-bandB.active {
+      background: #4ba587;
+      border-color: #4ba587;
+    }
+
+    #toggle-bandC.active {
+      background: #5080c7;
+      border-color: #5080c7;
+    }
+
+    #toggle-bandD.active {
+      background: #c7a050;
+      border-color: #c7a050;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+    }
+
+    .nav-container.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      padding: 1rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: #888;
+      cursor: pointer;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-btn:hover {
+      background: #252525;
+      color: #ccc;
+    }
+
+    .nav-btn.active {
+      color: #9d7fd4;
+      border-bottom-color: #6b4ba5;
+      background: #0f0f0f;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* CONTENT */
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & BLOCKS */
+    .intro-card {
+      background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
+      padding: 2.5rem;
+      border-radius: 12px;
+      margin-bottom: 2.5rem;
+      border-left: 5px solid #6b4ba5;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .intro-card.bandB {
+      border-left-color: #4ba587;
+    }
+
+    .intro-card.bandC {
+      border-left-color: #5080c7;
+    }
+
+    .intro-card.bandD {
+      border-left-color: #c7a050;
+    }
+
+    .intro-card h2 {
+      font-size: 2rem;
+      color: #9d7fd4;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .intro-card.bandB h2 {
+      color: #7fd4b0;
+    }
+
+    .intro-card.bandC h2 {
+      color: #7fb0d4;
+    }
+
+    .intro-card.bandD h2 {
+      color: #d4b07f;
+    }
+
+    .lead {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: #d8d8d8;
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, #3a2a1a 0%, #2a1a1a 100%);
+      padding: 2rem;
+      border-radius: 10px;
+      border: 3px solid #c7a050;
+      margin: 2rem 0;
+      box-shadow: 0 4px 15px rgba(199, 160, 80, 0.1);
+    }
+
+    .warning-box h3 {
+      color: #ffb74d;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .content-block {
+      background: #1a1a1a;
+      padding: 2.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .content-block h2 {
+      font-size: 1.8rem;
+      color: #9d7fd4;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .content-block.bandB h2 {
+      color: #7fd4b0;
+    }
+
+    .content-block.bandC h2 {
+      color: #7fb0d4;
+    }
+
+    .content-block.bandD h2 {
+      color: #d4b07f;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      color: #b8a4d4;
+      margin: 2rem 0 1rem 0;
+      font-weight: 400;
+    }
+
+    .bandB h3 {
+      color: #a4d4bb;
+    }
+
+    .bandC h3 {
+      color: #a4bbd4;
+    }
+
+    .bandD h3 {
+      color: #d4bba4;
+    }
+
+    h4 {
+      font-size: 1.2rem;
+      color: #9d7fd4;
+      margin: 1.5rem 0 0.75rem 0;
+      font-weight: 400;
+    }
+
+    .bandB h4 {
+      color: #7fd4b0;
+    }
+
+    .bandC h4 {
+      color: #7fb0d4;
+    }
+
+    .bandD h4 {
+      color: #d4b07f;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #d0d0d0;
+      font-size: 1.05rem;
+    }
+
+    /* SCRIPT BOXES */
+    .script-box {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+      padding: 2rem;
+      border-left: 5px solid #6b4ba5;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+      box-shadow: 0 4px 15px rgba(107, 75, 165, 0.1);
+    }
+
+    .script-box.bandB {
+      border-left-color: #4ba587;
+      box-shadow: 0 4px 15px rgba(75, 165, 135, 0.1);
+    }
+
+    .script-box.bandC {
+      border-left-color: #5080c7;
+      box-shadow: 0 4px 15px rgba(80, 128, 199, 0.1);
+    }
+
+    .script-box.bandD {
+      border-left-color: #c7a050;
+      box-shadow: 0 4px 15px rgba(199, 160, 80, 0.1);
+    }
+
+    .script-box p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #e8e8e8;
+      margin-bottom: 1rem;
+    }
+
+    .script-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* STEP CARDS */
+    .step-cards {
+      display: grid;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .step-card {
+      background: linear-gradient(135deg, #252525 0%, #1a1a1a 100%);
+      padding: 2rem;
+      border-radius: 10px;
+      border-left: 4px solid #6b4ba5;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateX(5px);
+    }
+
+    .step-card.bandB {
+      border-left-color: #4ba587;
+    }
+
+    .step-card.bandC {
+      border-left-color: #5080c7;
+    }
+
+    .step-card.bandD {
+      border-left-color: #c7a050;
+    }
+
+    .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: #6b4ba5;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .step-card.bandB .step-number {
+      background: #4ba587;
+    }
+
+    .step-card.bandC .step-number {
+      background: #5080c7;
+    }
+
+    .step-card.bandD .step-number {
+      background: #c7a050;
+    }
+
+    .step-title {
+      font-size: 1.3rem;
+      color: #b8a4d4;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .step-card.bandB .step-title {
+      color: #a4d4bb;
+    }
+
+    .step-card.bandC .step-title {
+      color: #a4bbd4;
+    }
+
+    .step-card.bandD .step-title {
+      color: #d4bba4;
+    }
+
+    /* EXAMPLES */
+    .example-box {
+      background: #252525;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+      border-left: 3px solid #666;
+    }
+
+    .example-label {
+      color: #9d7fd4;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .bandB .example-label {
+      color: #7fd4b0;
+    }
+
+    .bandC .example-label {
+      color: #7fb0d4;
+    }
+
+    .bandD .example-label {
+      color: #d4b07f;
+    }
+
+    /* LISTS */
+    ul, ol {
+      margin: 1rem 0 1.5rem 2rem;
+    }
+
+    li {
+      margin-bottom: 0.75rem;
+      color: #d0d0d0;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    li strong {
+      color: #9d7fd4;
+    }
+
+    .bandB li strong {
+      color: #7fd4b0;
+    }
+
+    .bandC li strong {
+      color: #7fb0d4;
+    }
+
+    .bandD li strong {
+      color: #d4b07f;
+    }
+
+    /* GRIDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .info-card {
+      background: #1a1a1a;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #333;
+      transition: all 0.2s ease;
+    }
+
+    .info-card:hover {
+      border-color: #6b4ba5;
+      box-shadow: 0 4px 15px rgba(107, 75, 165, 0.2);
+    }
+
+    .bandB .info-card:hover {
+      border-color: #4ba587;
+      box-shadow: 0 4px 15px rgba(75, 165, 135, 0.2);
+    }
+
+    .bandC .info-card:hover {
+      border-color: #5080c7;
+      box-shadow: 0 4px 15px rgba(80, 128, 199, 0.2);
+    }
+
+    .bandD .info-card:hover {
+      border-color: #c7a050;
+      box-shadow: 0 4px 15px rgba(199, 160, 80, 0.2);
+    }
+
+    .info-card h4 {
+      margin-top: 0;
+    }
+
+    /* BREAK CARDS */
+    .break-grid {
+      display: grid;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .break-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .break-header {
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      color: white;
+      font-weight: 400;
+    }
+
+    .break-header.miss {
+      background: linear-gradient(135deg, #4a2a2a 0%, #2a1a1a 100%);
+      border-left: 5px solid #c75050;
+    }
+
+    .break-header.story {
+      background: linear-gradient(135deg, #2a2a4a 0%, #1a1a2a 100%);
+      border-left: 5px solid #5080c7;
+    }
+
+    .break-header.confused {
+      background: linear-gradient(135deg, #4a4a2a 0%, #2a2a1a 100%);
+      border-left: 5px solid #c7a050;
+    }
+
+    .break-content {
+      padding: 2rem;
+    }
+
+    /* NOTES */
+    .note {
+      color: #9d7fd4;
+      font-style: italic;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .bandB .note {
+      color: #7fd4b0;
+    }
+
+    .bandC .note {
+      color: #7fb0d4;
+    }
+
+    .bandD .note {
+      color: #d4b07f;
+    }
+
+    .important {
+      color: #ffb74d;
+      font-weight: 600;
+    }
+
+    /* LAYOUT EXAMPLE */
+    .layout-example {
+      background: #0f0f0f;
+      padding: 2rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      margin: 1.5rem 0;
+      border: 2px solid #333;
+    }
+
+    .layout-line {
+      padding: 0.4rem 0;
+      font-size: 1.05rem;
+      color: #ccc;
+    }
+
+    .layout-line.bandA-color {
+      color: #b8a4d4;
+    }
+
+    .layout-line.bandB-color {
+      color: #7fd4b0;
+    }
+
+    .layout-line.bandC-color {
+      color: #7fb0d4;
+    }
+
+    .layout-line.bandD-color {
+      color: #d4b07f;
+    }
+
+    .layout-line.indent {
+      padding-left: 2rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 2rem;
+      }
+
+      .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        flex: 1 1 45%;
+      }
+
+      .content-container {
+        padding: 2rem 1rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-content">
+      <h1 class="main-title">Lifespace Logic: Teacher's Guide</h1>
+      <p class="main-subtitle">Four-Band Progressive Reasoning System</p>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="band-toggle">
+      <button class="toggle-btn active" id="toggle-bandA" onclick="switchBand('bandA')">Band A</button>
+      <button class="toggle-btn" id="toggle-bandB" onclick="switchBand('bandB')">Band B</button>
+      <button class="toggle-btn" id="toggle-bandC" onclick="switchBand('bandC')">Band C</button>
+      <button class="toggle-btn" id="toggle-bandD" onclick="switchBand('bandD')">Band D</button>
+    </div>
+    <div class="nav-container" id="nav-bandA">
+      <button class="nav-btn active" onclick="showSection('bandA-overview')">Overview</button>
+      <button class="nav-btn" onclick="showSection('bandA-sessions')">Sessions</button>
+      <button class="nav-btn" onclick="showSection('breaks')">Breaks</button>
+      <button class="nav-btn" onclick="showSection('progression')">Progression</button>
+    </div>
+    <div class="nav-container hidden" id="nav-bandB">
+      <button class="nav-btn" onclick="showSection('bandB-overview')">Overview</button>
+      <button class="nav-btn" onclick="showSection('bandB-sessions')">Sessions</button>
+      <button class="nav-btn" onclick="showSection('breaks')">Breaks</button>
+      <button class="nav-btn" onclick="showSection('progression')">Progression</button>
+    </div>
+    <div class="nav-container hidden" id="nav-bandC">
+      <button class="nav-btn" onclick="showSection('bandC-overview')">Overview</button>
+      <button class="nav-btn" onclick="showSection('bandC-sessions')">Sessions</button>
+      <button class="nav-btn" onclick="showSection('breaks')">Breaks</button>
+      <button class="nav-btn" onclick="showSection('progression')">Progression</button>
+    </div>
+    <div class="nav-container hidden" id="nav-bandD">
+      <button class="nav-btn" onclick="showSection('bandD-overview')">Overview</button>
+      <button class="nav-btn" onclick="showSection('bandD-sessions')">Sessions</button>
+      <button class="nav-btn" onclick="showSection('breaks')">Breaks</button>
+      <button class="nav-btn" onclick="showSection('progression')">Progression</button>
+    </div>
+  </nav>
+
+  <div class="content-container">
+
+    <!-- BAND A OVERVIEW -->
+    <div id="bandA-overview" class="section active">
+      <div class="intro-card">
+        <h2>Band A: Playful Foundations</h2>
+        <p class="lead">Band A is for learners new to these reasoning moves, or who still need everything very concrete and playful. All five skills use the same structure: short games, oral language, drawing, circling, and adult recording.</p>
+      </div>
+
+      <div class="content-block">
+        <h2>The Five Core Moves</h2>
+        <p>Band A teaches five reusable reasoning moves that show up everywhere:</p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>1. Patterns</h4>
+            <p>Noticing what repeats and naming the rule. Children learn to see AB patterns, color patterns, sound patterns, and movement patterns in everyday life.</p>
+            <p class="note">The foundational skill: if you can spot what repeats, you can predict what comes next.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>2. Sort & Order</h4>
+            <p>Grouping by clear rules and putting things in order. From "put all the red things together" to "line them up from smallest to biggest."</p>
+            <p class="note">Builds categorical thinking and comparative reasoning without requiring complex language.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>3. Inference</h4>
+            <p>Using clues to make stronger guesses. "What's in the box based on what we can hear, feel, or see?"</p>
+            <p class="note">The bridge from observation to logical conclusion—the heart of critical thinking.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>4. Claims & Reasons</h4>
+            <p>Supporting every claim with a concrete "because." No statement stands alone—everything needs evidence.</p>
+            <p class="note">The "because ladder" teaches that stronger reasons make stronger claims.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>5. Compare & Choose</h4>
+            <p>Comparing options using clear goals and criteria. "Which tool is better FOR THIS JOB?"</p>
+            <p class="note">Teaches that "better" always depends on what you're trying to do.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>How Band A Works</h2>
+        <p>Band A is almost entirely oral and playful. Children play short games, talk through their thinking, draw, and circle. Adults write what children say.</p>
+
+        <h3>Daily Micro-Games (5-10 minutes)</h3>
+        <p>One short game tied to one thinking move. Children may draw or point on a page, or just talk. The workbook pages are available, not mandatory.</p>
+
+        <h3>Weekly Labs (25-30 minutes)</h3>
+        <p>Once per week, run one longer practice where children dive deeper into one skill. They complete a worksheet that is mostly drawing or pointing, with adults writing.</p>
+
+        <h3>Wall Materials</h3>
+        <p>Anchor charts stay visible throughout the band so you can point to them in real time ("What's our claim?" "What's our evidence?").</p>
+      </div>
+
+      <div class="warning-box">
+        <h3>Ready for Band A When:</h3>
+        <ul>
+          <li>Child is entering or in the concrete operational stage (roughly ages 6–8, though readiness varies)</li>
+          <li>They can follow two-step directions</li>
+          <li>They enjoy games and movement</li>
+          <li>They are beginning to explain "why" in their own words</li>
+          <li>They can work with an adult for 10-15 minutes with breaks</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BAND A SESSIONS -->
+    <div id="bandA-sessions" class="section">
+      <div class="intro-card">
+        <h2>Running Band A Sessions</h2>
+        <p class="lead">Band A sessions are short, playful, and highly structured. You'll run 5-10 minute micro-games most days, with one longer 25-30 minute weekly lab.</p>
+      </div>
+
+      <div class="content-block">
+        <h2>Skill 1: Patterns</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to notice what repeats and name the rule. This is the foundation of all prediction and sequencing.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Pattern Clapping</div>
+            <p><strong>What to say:</strong> "I'm going to clap a pattern. Listen, then clap it back to me."</p>
+            <p>Clap: LOUD-soft-LOUD-soft</p>
+            <p>Ask: "What was the pattern?" They say: "Loud-soft-loud-soft" or "ABAB"</p>
+            <p class="note">Start with 2-part patterns (AB), then try 3-part (ABC).</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">What Comes Next?</div>
+            <p><strong>Materials:</strong> Objects in a line (red block, blue block, red block, blue block...)</p>
+            <p><strong>Say:</strong> "What comes next in this pattern?"</p>
+            <p>They point or say the answer.</p>
+            <p><strong>Then ask:</strong> "What's the rule?" → "Red, blue, red, blue"</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Pattern Walk</div>
+            <p><strong>Say:</strong> "Let's take a walk and find one pattern. It could be colors, shapes, sounds, or things that repeat."</p>
+            <p>When they find one, ask: "What's repeating?" and "What kind of pattern is it?"</p>
+            <p class="note">They might find: fence posts (shape pattern), bird calls (sound pattern), floor tiles (color pattern).</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Pattern Hunt & Sketch</h3>
+        <div class="script-box">
+          <p><strong>Instructions:</strong> "Find two patterns—inside or outside. Draw each one in the big box. Then circle what kind of pattern it is: colors, shapes, sounds, or things that repeat."</p>
+          <p>Children draw two patterns they find. Adults help them identify and circle the pattern type.</p>
+        </div>
+
+        <h3>Kid Language to Use</h3>
+        <ul>
+          <li>"What's repeating?"</li>
+          <li>"What comes next?"</li>
+          <li>"Can you say the rule?"</li>
+          <li>"Is it an AB pattern or an ABC pattern?"</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h2>Skill 2: Sort & Order</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to group things by a clear rule and put things in order from smallest to biggest, shortest to longest, etc.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Sort by a Rule You Choose</div>
+            <p><strong>Materials:</strong> A collection of objects (blocks, toys, natural items)</p>
+            <p><strong>Say:</strong> "Pick a rule and sort these into two groups."</p>
+            <p>After they sort, ask: "What was your rule?"</p>
+            <p class="note">Examples: big/small, soft/hard, red/not red, has wheels/no wheels</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Line Them Up</div>
+            <p><strong>Materials:</strong> 4-5 objects of different sizes</p>
+            <p><strong>Say:</strong> "Put these in order from smallest to biggest" (or shortest to longest).</p>
+            <p>After they line them up, ask: "How did you know where each one goes?"</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Two Sorts</div>
+            <p><strong>Say:</strong> "Sort these one way. Now sort them a DIFFERENT way."</p>
+            <p>This teaches that the same objects can be grouped many different ways depending on the rule.</p>
+            <p class="note">Example: First by color, then by size.</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Sorting Museum</h3>
+        <div class="script-box">
+          <p><strong>Instructions:</strong> "Gather some objects. Sort them one way and draw the groups. Then sort them a different way and draw those groups."</p>
+          <p>Children physically sort objects twice using different rules, then draw what they did.</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Skill 3: Inference from Clues</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to use observable clues to make logical guesses about what we can't directly see.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Mystery Object</div>
+            <p><strong>Setup:</strong> Put an object in a box or bag</p>
+            <p><strong>Say:</strong> "You can feel it but not look. What clues can you get? What might it be?"</p>
+            <p>List clues: "hard," "smooth," "round"</p>
+            <p>Then: "What could it be that's hard, smooth, and round?"</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Who Am I?</div>
+            <p><strong>Say:</strong> Give 3 clues about an animal, person, or object</p>
+            <p>Example: "I have four legs. I bark. I wag my tail. Who am I?"</p>
+            <p><strong>After:</strong> "Which clue helped you the most?"</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Prediction Game</div>
+            <p><strong>Say:</strong> "If we see dark clouds and wind, what might happen next?"</p>
+            <p>Teach: Clues → Prediction</p>
+            <p>Ask: "What clues tell us that?"</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Mystery Story</h3>
+        <div class="script-box">
+          <p><strong>Instructions:</strong> Tell a short story with missing information. Children draw or circle their best inference based on clues.</p>
+          <p>Example: "Leo found wet footprints leading to the door. What might have happened?"</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Skill 4: Claims & Reasons</h2>
+        <h3>What We're Building</h3>
+        <p>The understanding that every claim needs a "because"—that statements need evidence and support.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">"Because" is Required</div>
+            <p><strong>Say:</strong> "I'm going to say something. Your job is to ask 'Why?'"</p>
+            <p>Example: "We should bring an umbrella."</p>
+            <p>Child: "Why?"</p>
+            <p>You: "Because it might rain."</p>
+            <p class="note">Then switch—they make a claim, you ask why.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Claim and Reason Match</div>
+            <p><strong>Say:</strong> Give a claim and two possible reasons. Which reason fits better?</p>
+            <p>Claim: "We should wash our hands."</p>
+            <p>Reason A: "Because they're dirty"</p>
+            <p>Reason B: "Because the sky is blue"</p>
+            <p>Teach: Some reasons connect to the claim, some don't.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Reason Hunt</div>
+            <p><strong>Say:</strong> "Find something in the room and tell me why it's useful."</p>
+            <p>Example: "This chair is useful because we can sit on it."</p>
+            <p>Practice the frame: "[Thing] is [claim] because [reason]."</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Two Choices</h3>
+        <div class="script-box">
+          <p><strong>Instructions:</strong> Present two options (two snacks, two books, two activities). Children circle their choice and dictate their "because" reason to the adult, who writes it.</p>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Skill 5: Compare & Choose</h2>
+        <h3>What We're Building</h3>
+        <p>The understanding that "better" depends on the goal—that comparison requires clear criteria.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-title">Better For What?</div>
+            <p><strong>Say:</strong> "Which is better for building a tower—a block or a ball?"</p>
+            <p>Child picks and explains.</p>
+            <p><strong>Then:</strong> "Which is better for rolling down a hill?"</p>
+            <p>Teach: The answer changes when the goal changes.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-title">Tool for the Job</div>
+            <p><strong>Say:</strong> "If I want to cut paper, should I use scissors or a spoon?"</p>
+            <p>Ask: "Why is that tool better for this job?"</p>
+            <p>Practice matching tools to tasks with clear reasoning.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-title">Two Criteria</div>
+            <p><strong>Say:</strong> "We need something that's both soft AND big. Which of these works?"</p>
+            <p>Present 3 objects. Child picks the one that meets both criteria.</p>
+            <p>Teach: Sometimes we need more than one rule.</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Best Tool</h3>
+        <div class="script-box">
+          <p><strong>Instructions:</strong> "Draw two tools. Circle which one is better for [specific task]. Tell me why."</p>
+          <p>Adult writes the child's "because" reasoning.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BREAKS (shared across all bands) -->
+    <div id="breaks" class="section">
+      <div class="intro-card">
+        <h2>Understanding Breaks</h2>
+        <p class="lead">Breaks are named ways to pause when thinking gets stuck, confused, or starts turning into stories. They teach children that not forcing an answer is valid and important.</p>
+      </div>
+
+      <div class="break-grid">
+        <div class="break-card">
+          <div class="break-header miss">Miss Break</div>
+          <div class="break-content">
+            <h3>When to Use</h3>
+            <ul>
+              <li>Child says "I don't know" and seems genuinely stuck</li>
+              <li>They're staring blankly at the activity</li>
+              <li>They seem frustrated or confused about what to do next</li>
+            </ul>
+
+            <h3>What to Say</h3>
+            <div class="script-box">
+              <p>"Let's take a Miss break. That just means we didn't catch the answer this time. Shake your hands out, look around the room, take a breath. We can try again or move to something else."</p>
+            </div>
+
+            <h3>What to Do</h3>
+            <p>Write "Miss" on the page or in your notes. Take a genuine pause—shake hands, look around, breathe. Then either try the same activity again or switch to a different skill.</p>
+
+            <h3>Why This Works</h3>
+            <p>It's not "you failed." It's "we didn't catch it that time." This keeps the experience light and allows them to try again without shame.</p>
+          </div>
+        </div>
+
+        <div class="break-card">
+          <div class="break-header story">Story Break</div>
+          <div class="break-content">
+            <h3>When to Use</h3>
+            <ul>
+              <li>Child launches into an imaginative narrative instead of responding to the structured question</li>
+              <li>Example: Instead of naming a pattern, they tell you about their favorite toy</li>
+              <li>The response is detailed and interesting but doesn't match what you asked for</li>
+            </ul>
+
+            <h3>What to Say</h3>
+            <div class="script-box">
+              <p>"That's a story. Stories are wonderful, but they're different from what we're practicing right now. I'll write 'Story' here so it has its own place. Now let's get back to our thinking move."</p>
+            </div>
+
+            <h3>What to Do</h3>
+            <p>Write "Story:" and a brief summary. Then gently redirect back to the structured activity. Start fresh with the same question or move to the next step.</p>
+
+            <h3>Why This Works</h3>
+            <p>It validates imaginative thinking while clearly distinguishing it from analytical thinking. The child learns different mental content has different places.</p>
+          </div>
+        </div>
+
+        <div class="break-card">
+          <div class="break-header confused">Confused Break</div>
+          <div class="break-content">
+            <h3>When to Use</h3>
+            <ul>
+              <li>Child says "This is too hard" or "I'm confused"</li>
+              <li>You see clear signs of overwhelm or frustration</li>
+              <li>They're trying to please you but genuinely don't understand</li>
+            </ul>
+
+            <h3>What to Say</h3>
+            <div class="script-box">
+              <p>"Let's take a Confused break. I'll write 'Confused' here. Sometimes our brains need a moment. Let's stand up and stretch, maybe get a drink. Then we can decide if we want to try this again or save it for another day."</p>
+            </div>
+
+            <h3>What to Do</h3>
+            <p>Write "Confused" in your notes. Actually stand up and move. After the reset, evaluate honestly: Can we try again with more scaffolding, or should we end this session?</p>
+
+            <h3>Why This Works</h3>
+            <p>Confusion deserves acknowledgment and space. Sometimes the activity is too advanced, or they're tired. Naming it and taking a real break often clears things up—or reveals it's time to stop.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <h3>Using Breaks Well</h3>
+        <ul>
+          <li><strong>Breaks are neutral.</strong> Never use them as punishment or with frustration in your voice.</li>
+          <li><strong>Breaks are brief.</strong> 30 seconds to 2 minutes—just long enough to reset.</li>
+          <li><strong>Breaks are informative.</strong> If you're using many Confused breaks, the work might be too advanced. If you're using many Story breaks, the child might need more practice distinguishing structured thinking from free association.</li>
+          <li><strong>Breaks preserve relationship.</strong> They prevent the child from feeling like they're failing and prevent you from feeling frustrated.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PROGRESSION (shared across all bands initially, can be customized) -->
+    <div id="progression" class="section">
+      <div class="intro-card">
+        <h2>Progression Across Bands</h2>
+        <p class="lead">Here's how to build skill across bands, from Band A through Band D, and how to know when a child is ready to move forward.</p>
+      </div>
+
+      <div class="content-block">
+        <h2>Band A → Band B</h2>
+        <h3>Band A is "In Place" When:</h3>
+        <ul>
+          <li>Child can name patterns without prompting</li>
+          <li>Can sort and order with minimal help</li>
+          <li>Uses "because" naturally in conversation</li>
+          <li>Understands that "better" depends on the goal</li>
+          <li>Makes simple inferences from 2-3 clues</li>
+          <li>Comfortable with all three breaks</li>
+        </ul>
+
+        <h3>What Band B Adds</h3>
+        <p>Band B introduces visible structure: simple written organizers, comparison charts, and the beginnings of written reasoning. The same five moves, but now children can see their thinking on paper.</p>
+      </div>
+
+      <div class="content-block">
+        <h2>Band B → Band C</h2>
+        <h3>Band B is "In Place" When:</h3>
+        <ul>
+          <li>Child uses basic organizers independently (Venn diagrams, T-charts)</li>
+          <li>Can write simple claim-reason sentences</li>
+          <li>Recognizes patterns across multiple examples</li>
+          <li>Comfortable with two-criteria decisions</li>
+          <li>Can evaluate their own reasoning: "Is my reason strong enough?"</li>
+        </ul>
+
+        <h3>What Band C Adds</h3>
+        <p>Band C adds complexity: multi-step reasoning, handling exceptions to rules, and beginning to think about thinking (metacognition). Children start to see that rules can be tested, refined, and have exceptions.</p>
+      </div>
+
+      <div class="content-block">
+        <h2>Band C → Band D</h2>
+        <h3>Band C is "In Place" When:</h3>
+        <ul>
+          <li>Child can identify and state exceptions to rules</li>
+          <li>Builds multi-step inference chains</li>
+          <li>Comfortable with trade-offs (can't have everything)</li>
+          <li>Uses evidence to support written arguments</li>
+          <li>Can compare their reasoning to another person's and find strengths in both</li>
+        </ul>
+
+        <h3>What Band D Adds</h3>
+        <p>Band D is where formal reasoning emerges: constructing arguments, evaluating evidence quality, understanding logical fallacies, and using reasoning structures independently across all content areas.</p>
+      </div>
+
+      <div class="warning-box">
+        <h3>Moving Between Bands</h3>
+        <p><strong>Important:</strong> Children do not "graduate" from one band on a birthday or grade level. You choose the band that makes today's work feel appropriately challenging—not frustrating, not too easy.</p>
+        <p>Many learners will use Band A and Band B in the same week, depending on context and cognitive load. A child might:</p>
+        <ul>
+          <li>Use Band B for familiar patterns work</li>
+          <li>Use Band A for brand-new inference activities</li>
+          <li>Use Band C for their strongest skill (maybe Claims & Reasons)</li>
+          <li>Use Band A for their developing skill (maybe Compare & Choose)</li>
+        </ul>
+        <p class="important">Bands are tools, not achievements. Use the one that serves the child's learning in this moment.</p>
+      </div>
+
+      <div class="content-block">
+        <h2>Session Frequency and Duration</h2>
+        <h3>Band A (ages 6-8)</h3>
+        <ul>
+          <li><strong>Daily micro-games:</strong> 5-10 minutes, 4-5 days per week</li>
+          <li><strong>Weekly lab:</strong> 25-30 minutes once per week</li>
+          <li><strong>Total weekly time:</strong> 45-75 minutes</li>
+        </ul>
+
+        <h3>Band B (ages 8-10)</h3>
+        <ul>
+          <li><strong>Daily practice:</strong> 10-15 minutes, 4-5 days per week</li>
+          <li><strong>Weekly lab:</strong> 30-40 minutes once per week</li>
+          <li><strong>Total weekly time:</strong> 70-115 minutes</li>
+        </ul>
+
+        <h3>Band C (ages 9-11)</h3>
+        <ul>
+          <li><strong>Practice sessions:</strong> 15-20 minutes, 3-4 days per week</li>
+          <li><strong>Extended work:</strong> 40-50 minutes, 1-2 times per week</li>
+          <li><strong>Total weekly time:</strong> 85-130 minutes</li>
+        </ul>
+
+        <h3>Band D (ages 10+)</h3>
+        <ul>
+          <li><strong>Integrated practice:</strong> Woven into regular academic work</li>
+          <li><strong>Focused sessions:</strong> 20-30 minutes as needed for new concepts</li>
+          <li><strong>Total weekly time:</strong> Varies—reasoning becomes the method, not a separate activity</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BAND B OVERVIEW -->
+    <div id="bandB-overview" class="section">
+      <div class="intro-card bandB">
+        <h2>Band B: Structure Made Visible</h2>
+        <p class="lead">Band B is for learners who have solid oral reasoning skills from Band A and are ready to see their thinking on paper. The same five moves, but now with simple charts, organizers, and beginning written work.</p>
+      </div>
+
+      <div class="warning-box">
+        <h3>Band B Builds On Band A</h3>
+        <p>Band B assumes the child already knows the five core moves from Band A. You're not teaching new thinking moves—you're teaching children to make their thinking visible and organized.</p>
+        <p class="important">If Band A moves aren't solid yet, stay in Band A longer. Band B without Band A foundations leads to frustration.</p>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>What Band B Adds</h2>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>Simple Organizers</h4>
+            <p>T-charts, Venn diagrams, and simple comparison tables make thinking visible. Children learn that different structures help organize different kinds of thinking.</p>
+            <p class="note">Visual organization reduces cognitive load and makes reasoning clearer.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Written Reasoning</h4>
+            <p>Children begin writing short claim-reason sentences: "I think [claim] because [reason]." They learn to see their reasoning as text, not just speech.</p>
+            <p class="note">Writing slows down thinking and makes it easier to examine and revise.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Pattern Rules as Sentences</h4>
+            <p>Instead of just saying "AB pattern," children write: "The rule is: red, blue, red, blue."</p>
+            <p class="note">Naming the rule in complete form strengthens understanding.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Two-Way Sorting</h4>
+            <p>Children use simple matrices to sort by two criteria at once: "big AND red" vs "small AND red" vs "big AND blue."</p>
+            <p class="note">Introduces the idea that objects can belong to multiple categories simultaneously.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Because Ladder</h4>
+            <p>Children rank reasons from weak to strong: "Because I like it" is weaker than "Because it has the features we need."</p>
+            <p class="note">Teaches that not all reasons are equally strong.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Criteria Charts</h4>
+            <p>When comparing options, children list criteria and mark which option meets each one. Visual decision-making.</p>
+            <p class="note">Makes trade-offs explicit and easier to discuss.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>How Band B Differs from Band A</h2>
+        <div class="layout-example">
+          <div class="layout-line"><strong>Band A:</strong></div>
+          <div class="layout-line">Adult: "What's the pattern?"</div>
+          <div class="layout-line">Child: "Red, blue, red, blue!"</div>
+          <div class="layout-line">Adult writes it down</div>
+          <div class="layout-line"></div>
+          <div class="layout-line"><strong>Band B:</strong></div>
+          <div class="layout-line">Adult: "Write the rule as a sentence"</div>
+          <div class="layout-line bandB-color">Child writes: "The rule is: red, blue, red, blue."</div>
+          <div class="layout-line">Adult helps with spelling/grammar as needed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAND B SESSIONS -->
+    <div id="bandB-sessions" class="section">
+      <div class="intro-card bandB">
+        <h2>Running Band B Sessions</h2>
+        <p class="lead">Band B sessions are 10-15 minutes for daily practice, 30-40 minutes for weekly labs. Children do more of their own writing, but adults still provide scaffolding.</p>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>Skill 1: Pattern Rules</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to state pattern rules as complete sentences and test whether a rule holds across multiple examples.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card bandB">
+            <div class="step-number">1</div>
+            <div class="step-title">Rule Sentence</div>
+            <p><strong>Show:</strong> A clear pattern (ABABAB)</p>
+            <p><strong>Say:</strong> "Write the rule as a sentence: 'The rule is...'"</p>
+            <p>Child writes: "The rule is: A, B, A, B."</p>
+            <p class="note">If they write just "AB," prompt: "Can you write that as a full sentence?"</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">2</div>
+            <div class="step-title">Test the Rule</div>
+            <p><strong>Say:</strong> "You said the rule is [repeat their rule]. Let's test it on these five examples."</p>
+            <p>Check each example against the rule. Does it fit?</p>
+            <p>Teach: A rule should work for all examples, not just one.</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">3</div>
+            <div class="step-title">Fix the Rule</div>
+            <p><strong>Show:</strong> A pattern with one break: ABABABC</p>
+            <p><strong>Say:</strong> "If the rule was 'AB repeating,' what happened here?"</p>
+            <p>Child notices: "It broke! There's a C."</p>
+            <p>Teach: Sometimes we need to revise our rule.</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Rule and Exceptions</h3>
+        <div class="script-box bandB">
+          <p><strong>Instructions:</strong> "Find a pattern. Write the rule. Then find one example that DOESN'T follow the rule and explain why."</p>
+          <p>This teaches that rules can have exceptions and that we need to notice when they break.</p>
+        </div>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>Skill 2: Two-Way Sorting</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to sort by two criteria at once using a simple matrix or table.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card bandB">
+            <div class="step-number">1</div>
+            <div class="step-title">Two-Way Table</div>
+            <p><strong>Draw:</strong> A 2x2 table with "Big/Small" across the top and "Red/Blue" down the side</p>
+            <p><strong>Say:</strong> "Put each object in the box that matches BOTH things about it."</p>
+            <p>Example: Big red block goes in "Big + Red" box</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">2</div>
+            <div class="step-title">Category Tree</div>
+            <p><strong>Draw:</strong> A simple tree with "Animals" at top, branching to "Has legs" and "No legs"</p>
+            <p><strong>Say:</strong> "Where does each animal go?"</p>
+            <p>Teach: Categories can branch into smaller categories.</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">3</div>
+            <div class="step-title">Re-group</div>
+            <p><strong>After sorting:</strong> "Now use a DIFFERENT two-way sort with the same objects."</p>
+            <p>Example: First sort by size + color, then by size + texture</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Build a Classification</h3>
+        <div class="script-box bandB">
+          <p><strong>Instructions:</strong> "Choose a collection (toys, leaves, rocks). Sort them two ways at once using a table. Write what goes in each box."</p>
+        </div>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>Skill 3: Inference Chains</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to chain clues together: "Because of A and because of B, we can infer C."</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card bandB">
+            <div class="step-number">1</div>
+            <div class="step-title">Because and Because</div>
+            <p><strong>Say:</strong> "We see wet ground. We see an umbrella by the door. What can we infer?"</p>
+            <p>Child: "It rained."</p>
+            <p><strong>Then write:</strong> "We think it rained because [wet ground] and because [umbrella]."</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">2</div>
+            <div class="step-title">Missing Link</div>
+            <p><strong>Say:</strong> "We know A. We know C. What's the B that connects them?"</p>
+            <p>Example: "Seeds are planted" → ??? → "Plants grow"</p>
+            <p>Missing link: They need water and sun</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">3</div>
+            <div class="step-title">Chain Check</div>
+            <p><strong>Present:</strong> A three-step inference with one wrong link</p>
+            <p>"Birds are chirping → Must be nighttime → People are sleeping"</p>
+            <p>Child finds the break: Birds chirp in morning, not night</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Mystery Case</h3>
+        <div class="script-box bandB">
+          <p><strong>Instructions:</strong> "Read the clues. Write each clue. Then write: 'Because [clue 1] and because [clue 2], I think [conclusion].'"</p>
+        </div>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>Skill 4: CER (Claim-Evidence-Reasoning)</h2>
+        <h3>What We're Building</h3>
+        <p>The classic scientific argument structure: Make a claim, show your evidence, explain your reasoning.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card bandB">
+            <div class="step-number">1</div>
+            <div class="step-title">CER Sticky Notes</div>
+            <p><strong>Give:</strong> Three different colored sticky notes</p>
+            <p><strong>Say:</strong> "Yellow = Claim, Blue = Evidence, Pink = Reasoning"</p>
+            <p>Write a simple argument using all three.</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">2</div>
+            <div class="step-title">Sort the Parts</div>
+            <p><strong>Give:</strong> Scrambled sentences from a complete CER argument</p>
+            <p><strong>Say:</strong> "Which is the claim? Which is evidence? Which is reasoning?"</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">3</div>
+            <div class="step-title">Upgrade</div>
+            <p><strong>Start with:</strong> "I think dogs are good pets because I like them."</p>
+            <p><strong>Ask:</strong> "How can we make this evidence stronger?"</p>
+            <p>Upgrade to: "Dogs are good pets because they are loyal and can be trained."</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Complete CER</h3>
+        <div class="script-box bandB">
+          <p><strong>Instructions:</strong> "Choose a topic. Write your claim. Write at least two pieces of evidence. Write reasoning that connects your evidence to your claim."</p>
+        </div>
+      </div>
+
+      <div class="content-block bandB">
+        <h2>Skill 5: Criteria-Based Decisions</h2>
+        <h3>What We're Building</h3>
+        <p>The ability to list criteria, evaluate options against them, and make decisions based on which option meets the most important criteria.</p>
+
+        <h3>Daily Micro-Games</h3>
+        <div class="step-cards">
+          <div class="step-card bandB">
+            <div class="step-number">1</div>
+            <div class="step-title">Two-Criteria Chart</div>
+            <p><strong>Draw:</strong> A chart with criteria down the left, options across the top</p>
+            <p><strong>Say:</strong> "Check which option meets each criterion"</p>
+            <p>Count checks. Which has the most?</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">2</div>
+            <div class="step-title">Trade-Off</div>
+            <p><strong>Say:</strong> "Option A is faster but more expensive. Option B is slower but cheaper. Which do we choose FOR THIS GOAL?"</p>
+            <p>Teach: Sometimes we can't have everything; we choose based on what matters most right now.</p>
+          </div>
+
+          <div class="step-card bandB">
+            <div class="step-number">3</div>
+            <div class="step-title">Change the Goal</div>
+            <p><strong>Say:</strong> "If our goal is speed, we choose A. But if our goal is saving money, we choose B."</p>
+            <p>Teach: The "best" choice changes when the goal changes.</p>
+          </div>
+        </div>
+
+        <h3>Weekly Lab: Decision Table</h3>
+        <div class="script-box bandB">
+          <p><strong>Instructions:</strong> "List three criteria for [choosing a book, planning a trip, picking a game]. Evaluate two options against each criterion. Write which option you'd choose and why."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAND C OVERVIEW -->
+    <div id="bandC-overview" class="section">
+      <div class="intro-card bandC">
+        <h2>Band C: Complexity and Exceptions</h2>
+        <p class="lead">Band C is for learners who can use basic organizers independently and are ready to handle complexity: multi-step reasoning, exceptions to rules, and beginning to think about their own thinking.</p>
+      </div>
+
+      <div class="content-block bandC">
+        <h2>What Band C Adds</h2>
+        <p>Band C introduces nuance, complexity, and metacognition. Children learn that:</p>
+        <ul>
+          <li>Rules can have exceptions and still be useful</li>
+          <li>Strong arguments require considering counterarguments</li>
+          <li>Multiple valid perspectives can exist on the same question</li>
+          <li>We can evaluate the quality of our own reasoning</li>
+          <li>Different types of evidence have different strengths</li>
+        </ul>
+      </div>
+
+      <div class="warning-box">
+        <h3>Band C Readiness</h3>
+        <p>Band C assumes mastery of Band B structures. Don't move to Band C until the child can:</p>
+        <ul>
+          <li>Use T-charts and Venn diagrams independently</li>
+          <li>Write basic CER arguments without prompting</li>
+          <li>Handle two-way sorting comfortably</li>
+          <li>Recognize when their reasoning breaks down</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BAND C SESSIONS -->
+    <div id="bandC-sessions" class="section">
+      <div class="intro-card bandC">
+        <h2>Running Band C Sessions</h2>
+        <p class="lead">Band C sessions are 15-20 minutes for practice, 40-50 minutes for extended work. Children take more ownership of their reasoning and begin to self-correct.</p>
+      </div>
+
+      <div class="content-block bandC">
+        <h2>Coming Soon: Band C Content</h2>
+        <p>Detailed Band C sessions, activities, and progressions are currently in development. Band C will focus on:</p>
+        <ul>
+          <li>Multi-step pattern analysis and prediction</li>
+          <li>Hierarchical classification systems</li>
+          <li>Extended inference chains with explicit reasoning</li>
+          <li>Argument construction with counterargument consideration</li>
+          <li>Complex decision matrices with weighted criteria</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BAND D OVERVIEW -->
+    <div id="bandD-overview" class="section">
+      <div class="intro-card bandD">
+        <h2>Band D: Formal Reasoning</h2>
+        <p class="lead">Band D is where formal logic and argumentation emerge. Children use reasoning structures independently across all content areas and can evaluate the quality of arguments they encounter.</p>
+      </div>
+
+      <div class="content-block bandD">
+        <h2>What Band D Adds</h2>
+        <p>Band D introduces formal reasoning structures:</p>
+        <ul>
+          <li>Identifying logical fallacies in arguments</li>
+          <li>Constructing multi-paragraph arguments with evidence</li>
+          <li>Evaluating source credibility and evidence quality</li>
+          <li>Using reasoning frameworks to analyze complex problems</li>
+          <li>Applying the five core moves across academic disciplines</li>
+        </ul>
+      </div>
+
+      <div class="warning-box">
+        <h3>Band D as Integration</h3>
+        <p>By Band D, reasoning is no longer a separate activity—it becomes the method children use to approach all learning. The goal is for Lifespace Logic to become invisible: just "how we think about things."</p>
+      </div>
+    </div>
+
+    <!-- BAND D SESSIONS -->
+    <div id="bandD-sessions" class="section">
+      <div class="intro-card bandD">
+        <h2>Running Band D Sessions</h2>
+        <p class="lead">Band D sessions are increasingly integrated into regular academic work rather than separated out. When focused sessions are needed, they're 20-30 minutes and highly student-directed.</p>
+      </div>
+
+      <div class="content-block bandD">
+        <h2>Coming Soon: Band D Content</h2>
+        <p>Detailed Band D sessions, activities, and progressions are currently in development. Band D will focus on:</p>
+        <ul>
+          <li>Formal logic structures and symbolic reasoning</li>
+          <li>Argument analysis and fallacy identification</li>
+          <li>Research-based claim construction</li>
+          <li>Cross-disciplinary reasoning application</li>
+          <li>Metacognitive reflection and reasoning evaluation</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentBand = 'bandA';
+
+    function switchBand(band) {
+      currentBand = band;
+
+      // Update toggle buttons
+      ['bandA', 'bandB', 'bandC', 'bandD'].forEach(b => {
+        document.getElementById('toggle-' + b).classList.remove('active');
+      });
+      document.getElementById('toggle-' + band).classList.add('active');
+
+      // Update nav containers
+      ['bandA', 'bandB', 'bandC', 'bandD'].forEach(b => {
+        document.getElementById('nav-' + b).classList.add('hidden');
+      });
+      document.getElementById('nav-' + band).classList.remove('hidden');
+
+      // Remove active from all nav buttons
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach(button => button.classList.remove('active'));
+
+      // Show default section for that band and activate its button
+      showSectionDirect(band + '-overview');
+      document.querySelector('#nav-' + band + ' .nav-btn:first-child').classList.add('active');
+    }
+
+    function showSectionDirect(sectionId) {
+      // Hide all sections
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.remove('active'));
+
+      // Show selected section
+      document.getElementById(sectionId).classList.add('active');
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSection(sectionId) {
+      // Hide all sections
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.remove('active'));
+
+      // Remove active from all nav buttons
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach(button => button.classList.remove('active'));
+
+      // Show selected section
+      document.getElementById(sectionId).classList.add('active');
+
+      // Activate the clicked button
+      event.target.classList.add('active');
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
